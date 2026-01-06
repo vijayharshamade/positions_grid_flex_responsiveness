@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Pro - Modal Popup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="content">
+        <h1>Pure CSS Modal</h1>
+        <p>This modal works without JavaScript using the <code>:target</code> pseudo-class.</p>
+
+        <!-- Button acts as a link to the modal ID -->
+        <a href="#modal-1" class="btn">Open Modal</a>
+
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
+            magna aliqua.</p>
+    </div>
+
+    <!-- The Modal Container -->
+    <!-- It has an ID to match the link href -->
+    <div id="modal-1" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pro Tip!</h2>
+                <!-- Close button links to # (top) or empty to remove target -->
+                <a href="#" class="close-btn">&times;</a>
+            </div>
+            <div class="modal-body">
+                <p><strong>Visibility Concept:</strong></p>
+                <p>This overlay was <code>visibility: hidden</code> and <code>opacity: 0</code>.</p>
+                <p>When active, it becomes visible.</p>
+                <p>No <code>display: none</code> used here to allow transition effects!</p>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-secondary">Close</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

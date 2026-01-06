@@ -1,0 +1,47 @@
+body {
+    font-family: sans-serif;
+    padding: 30px;
+}
+
+.container {
+    position: relative;
+    height: 400px;
+}
+
+.box {
+    width: 200px;
+    height: 200px;
+    position: absolute;
+    /* Must be positioned for z-index to work! */
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.box1 {
+    background-color: #e74c3c;
+    top: 50px;
+    left: 50px;
+    z-index: 1;
+    /* Lowest */
+}
+
+.box2 {
+    background-color: #3498db;
+    top: 100px;
+    left: 100px;
+    z-index: 3;
+    /* Highest -> On Top */
+}
+
+.box3 {
+    background-color: #2ecc71;
+    top: 150px;
+    left: 150px;
+    z-index: 2;
+    /* Middle */
+}

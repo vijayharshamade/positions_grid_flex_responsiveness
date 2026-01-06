@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Position - Intermediate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="sticky-header">
+        <div class="logo">StickyHeader</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Sticky Header & Card Badges</h1>
+        <p>Scroll down to see the header stick!</p>
+        <p style="margin-bottom: 50px;">(Adding some space...)</p>
+
+        <div class="card-container">
+            <!-- Card 1 -->
+            <div class="card">
+                <span class="badge sale">SALE</span>
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <h3>Cool Product</h3>
+                    <p>$49.99</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <span class="badge new">NEW</span>
+                <div class="card-image" style="background-color: #9b59b6;"></div>
+                <div class="card-content">
+                    <h3>Fancy Item</h3>
+                    <p>$99.99</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Long content to force scroll -->
+        <div style="height: 150vh; background: linear-gradient(#fff, #eee);"></div>
+    </main>
+</body>
+
+</html>

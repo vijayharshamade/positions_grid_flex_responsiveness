@@ -1,0 +1,73 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+    padding-bottom: 200px;
+    /* Space for scrolling */
+}
+
+h2 {
+    border-bottom: 1px solid #ccc;
+}
+
+.box {
+    width: 200px;
+    height: 50px;
+    background: #bdc3c7;
+    border: 2px solid #7f8c8d;
+    margin-bottom: 10px;
+    line-height: 50px;
+    text-align: center;
+}
+
+.static {
+    background: #ecf0f1;
+}
+
+.relative {
+    background: #f1c40f;
+    position: relative;
+    top: 20px;
+    left: 30px;
+    /* z-index can be used here too */
+}
+
+/* CONTAINER STYLES */
+.wrapper {
+    margin-top: 50px;
+    border: 1px dashed #aaa;
+    padding: 10px;
+}
+
+.parent {
+    width: 300px;
+    height: 150px;
+    border: 3px solid #333;
+    padding: 10px;
+}
+
+.static-parent {
+    background: #ffcccc;
+    /* position: static; (default) */
+}
+
+.relative-parent {
+    background: #ccffcc;
+    position: relative;
+    /* THIS creates the "containing block" */
+}
+
+.child {
+    width: 100px;
+    height: 40px;
+    background: #e74c3c;
+    color: white;
+    line-height: 40px;
+    text-align: center;
+}
+
+.absolute {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    /* It should stick to bottom-right of the nearest positioned ancestor */
+}

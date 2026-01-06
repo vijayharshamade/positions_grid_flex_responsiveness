@@ -1,0 +1,164 @@
+/* 
+   Z-INDEX SYSTEM STRATEGY
+   -----------------------
+   10-90  : Component Internals (Dropdowns, Tooltips)
+   100    : Fixed Headers / Navbars
+   200    : Floating Floating/Sticky Widgets
+   500    : Overlays / Backdrops
+   1000   : Modals, Popups
+   9999   : Critical Error Toasts
+*/
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    height: 200vh;
+    /* Scrollable */
+}
+
+/* NAVBAR (Fixed) - Level 100 */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background: #333;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+/* MAIN CONTENT */
+main {
+    padding-top: 80px;
+    /* Clear fixed header */
+    padding-left: 20px;
+}
+
+.btn {
+    padding: 8px 15px;
+    background: #555;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #3498db;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+/* DROPDOWN (Inside Header) */
+.dropdown-wrapper {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    color: black;
+    list-style: none;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    width: 150px;
+    /* No z-index needed if parent (navbar) handles it, 
+       BUT sometimes safe to add if parent wasn't the stacking context root. */
+}
+
+.dropdown-wrapper:hover .dropdown {
+    display: block;
+}
+
+
+/* TOOLTIP - Local Interaction */
+.tooltip {
+    border-bottom: 1px dotted blue;
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tip);
+    visibility: hidden;
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 5px;
+    white-space: nowrap;
+    border-radius: 3px;
+    z-index: 10;
+    /* Local priority */
+}
+
+.tooltip:hover::after {
+    visibility: visible;
+}
+
+
+/* CHAT WIDGET - Level 200 */
+.chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #27ae60;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 200;
+    /* Above Navbar? Maybe not. Let's say above content. */
+}
+
+
+/* MODAL - Level 1000 (Top of World) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    /* simple toggle via pseudo :target */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay:target {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    text-decoration: none;
+    color: #333;
+}

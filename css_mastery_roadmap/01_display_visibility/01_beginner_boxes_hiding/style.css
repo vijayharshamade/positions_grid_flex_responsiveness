@@ -1,0 +1,77 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Common Box Styles */
+.box {
+    background-color: #3498db;
+    color: white;
+    padding: 15px;
+    margin: 5px;
+    border: 2px solid #2980b9;
+}
+
+.container {
+    border: 2px dashed #7f8c8d;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+/* Part 1: Display Properties */
+.block-box {
+    display: block; /* Takes full width, starts on new line */
+    background-color: #e74c3c;
+}
+
+.inline-box {
+    display: inline; /* Takes only necessary width, no height/margin-top respected usually */
+    background-color: #2ecc71;
+}
+
+.inline-block-box {
+    display: inline-block; /* Flows like text but respects width/height/margin */
+    background-color: #9b59b6;
+    width: 150px;
+}
+
+/* Part 2: Hiding Elements */
+.visible {
+    background-color: #34495e;
+}
+
+/* 1. display: none */
+.none {
+    display: none; 
+    /* COMPLETELY REMOVED from the document flow. 
+       No space is reserved. Screen readers ignore it. */
+}
+
+/* 2. visibility: hidden */
+.hidden {
+    visibility: hidden; 
+    /* Hidden visually, but KEEPS its space in the layout. 
+       Not interactive, but affects flow. */
+}
+
+/* 3. opacity: 0 */
+.opacity {
+    opacity: 0; 
+    /* Fully transparent, but still there. 
+       Keeps space AND IS INTERACTIVE (clickable/selectable). */
+}

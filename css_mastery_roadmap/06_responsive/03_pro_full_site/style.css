@@ -1,0 +1,126 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    /* CRITICAL for responsiveness */
+}
+
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* UTILITIES */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #e74c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 10px;
+}
+
+/* HEADER */
+.site-header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 20px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    /* Fallback */
+    font-size: clamp(2rem, 5vw, 4rem);
+    /* Fluid Typography */
+    margin-bottom: 10px;
+}
+
+/* FEATURES (Grid System) */
+.features {
+    padding: 50px 0;
+    background: #f9f9f9;
+}
+
+.grid-3 {
+    display: grid;
+    gap: 30px;
+    /* Responsive switch: 1 col -> 3 cols */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* SPLIT SECTION */
+.split-section {
+    padding: 50px 0;
+}
+
+.grid-50-50 {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+}
+
+/* DESKTOP layout for split section */
+@media (min-width: 768px) {
+    .grid-50-50 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.image-block {
+    background-color: #ddd;
+    height: 300px;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE NAV OVERRIDE (Simplified) */
+@media (max-width: 600px) {
+    .main-nav {
+        display: none;
+        /* In real app, toggle with JS */
+    }
+}

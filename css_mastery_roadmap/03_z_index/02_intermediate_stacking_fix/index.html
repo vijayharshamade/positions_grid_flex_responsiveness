@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>z-index Intermediate: Stacking Contexts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>The Trap: Stacking Contexts</h1>
+
+    <section>
+        <h2>The Problem</h2>
+        <p>We want the <strong>Pink Box (z-index: 999)</strong> inside the Blue Box to be ON TOP of the Green Box
+            (z-index: 10).</p>
+        <p>But the Blue Box has a low z-index (1), and creates a new context.</p>
+
+        <div class="wrapper">
+            <!-- Parent 1: Low z-index -->
+            <div class="parent low-parent">
+                Parent (z-index: 1)
+                <div class="child super-child">Child (z-index: 999)</div>
+            </div>
+
+            <!-- Parent 2: Higher z-index than Parent 1 -->
+            <div class="parent high-parent">
+                Neighbor (z-index: 10)
+            </div>
+        </div>
+        <p><strong>Result:</strong> z-index: 999 loses to z-index: 10 because its parent held it back.</p>
+    </section>
+
+    <section>
+        <h2>The Fix</h2>
+        <p>Solution: Increase the parent's z-index or remove position/z-index from parent if not needed.</p>
+
+        <div class="wrapper">
+            <!-- Fixed Parent: Higher z-index -->
+            <div class="parent fixed-parent">
+                Parent (z-index: 20)
+                <div class="child super-child">Child (z-index: 999)</div>
+            </div>
+
+            <div class="parent high-parent">
+                Neighbor (z-index: 10)
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

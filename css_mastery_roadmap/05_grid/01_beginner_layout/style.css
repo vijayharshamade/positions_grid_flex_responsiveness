@@ -1,0 +1,36 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+.item {
+    background-color: #3498db;
+    color: white;
+    padding: 20px;
+    border: 2px solid #2980b9;
+    text-align: center;
+}
+
+/* 1. Two-Column Layout */
+.grid-2-col {
+    display: grid;
+    /* First col is 200px (Sidebar), Second is remaining space (1fr) */
+    grid-template-columns: 200px 1fr;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.main {
+    background-color: #e74c3c;
+    height: 100px;
+}
+
+/* 2. 3x3 Grid */
+.grid-3x3 {
+    display: grid;
+    /* Create 3 equal columns */
+    grid-template-columns: repeat(3, 1fr);
+    /* Create 3 rows (optional, content usually defines height) */
+    grid-auto-rows: 100px;
+    gap: 10px;
+}

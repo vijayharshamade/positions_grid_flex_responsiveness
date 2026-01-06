@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Position - Beginner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Task 1: Relative & Absolute Positioning</h1>
+
+    <section>
+        <h2>1. Relative Positioning</h2>
+        <div class="box static">Static Box (Default)</div>
+        <div class="box relative">Relative Box (top: 20px, left: 30px)</div>
+        <p>Notice the relative box moved, but its *original space* is maintained!</p>
+    </section>
+
+    <section>
+        <h2>2. Absolute Positioning Context</h2>
+
+        <div class="wrapper">
+            <h3>Case A: Parent has NO position set (static)</h3>
+            <div class="parent static-parent">
+                Parent (Static)
+                <div class="child absolute">Absolute Child</div>
+            </div>
+            <p><small>The child looks for the nearest positioned ancestor. Since parent is static, it might go to
+                    body/html!</small></p>
+        </div>
+
+        <br><br><br> <!-- Spacer to see the jump -->
+
+        <div class="wrapper">
+            <h3>Case B: Parent is RELATIVE</h3>
+            <div class="parent relative-parent">
+                Parent (Relative)
+                <div class="child absolute">Absolute Child</div>
+            </div>
+            <p><small>The child is now trapped inside the parent.</small></p>
+        </div>
+    </section>
+</body>
+
+</html>

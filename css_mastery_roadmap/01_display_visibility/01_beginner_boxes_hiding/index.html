@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display & Visibility Mastery - Beginner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Task 1: Display Types & Hiding Elements</h1>
+
+    <section>
+        <h2>Part 1: Display Properties</h2>
+        <p>Analyze how these boxes behave.</p>
+        
+        <div class="box block-box">Block Box 1</div>
+        <div class="box block-box">Block Box 2</div>
+        
+        <div class="box inline-box">Inline Box 1</div>
+        <div class="box inline-box">Inline Box 2</div> <!-- Will sit next to each other -->
+        
+        <div class="box inline-block-box">Inline-Block Box 1</div>
+        <div class="box inline-block-box">Inline-Block Box 2</div>
+    </section>
+
+    <section>
+        <h2>Part 2: Hiding Elements</h2>
+        <p>Observe the layout gaps.</p>
+
+        <div class="container">
+            <div class="box visible">Visible Box</div>
+            <div class="box none">Display: None (Removed from flow)</div>
+            <div class="box visible">Visible Box</div>
+        </div>
+
+        <div class="container">
+            <div class="box visible">Visible Box</div>
+            <div class="box hidden">Visibility: Hidden (Keeps space)</div>
+            <div class="box visible">Visible Box</div>
+        </div>
+
+        <div class="container">
+            <div class="box visible">Visible Box</div>
+            <div class="box opacity">Opacity: 0 (Keeps space & clickable)</div>
+            <div class="box visible">Visible Box</div>
+        </div>
+    </section>
+</body>
+</html>

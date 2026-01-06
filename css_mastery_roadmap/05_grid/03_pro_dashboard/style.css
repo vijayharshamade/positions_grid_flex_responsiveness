@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* THE DASHBOARD LAYOUT */
+.dashboard {
+    height: 100vh;
+    display: grid;
+
+    /* DEFINING AREAS */
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    /* GRID SIZING */
+    grid-template-columns: 250px 1fr;
+    /* Sidebar width | Main content */
+    grid-template-rows: 60px 1fr 50px;
+    /* Header | Content | Footer */
+}
+
+/* RESPONSIVE LAYOUT FOR MOBILE (Overwrite grid) */
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-areas:
+            "header"
+            "main"
+            "sidebar"
+            "footer";
+        grid-template-columns: 1fr;
+        /* Single column */
+        grid-template-rows: auto;
+    }
+}
+
+
+/* Assigning Areas */
+.header {
+    grid-area: header;
+    background: #2c3e50;
+    color: white;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: #34495e;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.main-content {
+    grid-area: main;
+    background: #ecf0f1;
+    padding: 20px;
+    overflow-y: auto;
+    /* Scroll if content is long */
+}
+
+.footer {
+    grid-area: footer;
+    background: #2c3e50;
+    color: #bbb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* GRID CONTENT: CARD LAYOUT (Unbeatable Responsive Feature) */
+.stats-grid {
+    display: grid;
+    /* This line is PURE GOLD in CSS Grid:
+       Creates as many columns as fit, but never smaller than 200px.
+       No media queries needed for this part! */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #555;
+}
+
+.chart-area {
+    background: white;
+    height: 300px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    border: 2px dashed #ccc;
+}

@@ -1,0 +1,46 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+/* 1. CENTERING */
+.center-container {
+    height: 200px;
+    background-color: #ecf0f1;
+    border: 2px solid #bdc3c7;
+
+    /* Flex Magic */
+    display: flex;
+    justify-content: center;
+    /* Horizontal Center */
+    align-items: center;
+    /* Vertical Center */
+}
+
+.centered-box {
+    background-color: #e74c3c;
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+
+/* 2. EQUAL COLUMNS */
+.row-container {
+    display: flex;
+    gap: 10px;
+    /* Space between items */
+    margin-top: 20px;
+    background-color: #eee;
+    padding: 10px;
+}
+
+.col {
+    background-color: #3498db;
+    color: white;
+    padding: 20px;
+    text-align: center;
+
+    /* Make them equal width and grow to fill space */
+    flex: 1;
+}

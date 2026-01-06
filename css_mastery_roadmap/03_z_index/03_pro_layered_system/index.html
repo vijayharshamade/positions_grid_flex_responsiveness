@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pro Layering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="brand">AppLayer</div>
+        <div class="dropdown-wrapper">
+            <button class="btn">User Menu ▼</button>
+            <ul class="dropdown">
+                <li>Profile</li>
+                <li>Settings</li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <h1>Real-World Z-Index System</h1>
+        <p>Try the button below to open a modal.</p>
+        <p>Hover over <span class="tooltip" data-tip="I should be above content but below modal!">this text</span>.</p>
+
+        <a href="#modal" class="btn primary-btn">Open Overlay Modal</a>
+    </main>
+
+    <!-- FLOATING CHAT WIDGET (Always on top of page content, below modal) -->
+    <div class="chat-widget">Chat</div>
+
+    <!-- MODAL (Highest Priority) -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Critical Alert!</h2>
+            <p>I must be on TOP of everything:</p>
+            <ul>
+                <li>Navbar (z-index: 100)</li>
+                <li>Chat Widget (z-index: 50)</li>
+                <li>Content</li>
+            </ul>
+            <a href="#" class="close-btn">&times;</a>
+        </div>
+    </div>
+</body>
+
+</html>

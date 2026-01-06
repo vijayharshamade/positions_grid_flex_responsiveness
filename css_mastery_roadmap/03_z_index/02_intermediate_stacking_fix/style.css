@@ -1,0 +1,82 @@
+body {
+    font-family: 'Arial', sans-serif;
+    padding: 20px 50px;
+    background-color: #f4f4f4;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.wrapper {
+    position: relative;
+    height: 150px;
+    margin-top: 20px;
+    border: 1px dashed #ccc;
+}
+
+.parent {
+    width: 200px;
+    height: 100px;
+    padding: 10px;
+    border: 2px solid #333;
+    position: absolute;
+    color: white;
+    font-weight: bold;
+}
+
+.child {
+    width: 150px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    border: 2px solid white;
+    box-shadow: 0 0 5px black;
+}
+
+/* --- THE PROBLEM SETUP --- */
+
+/* Parent 1: Low Index */
+.low-parent {
+    background-color: #3498db;
+    /* Blue */
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+    /* Creates a stacking context at level 1 */
+}
+
+/* Child with Huge Index */
+.super-child {
+    background-color: #e91e63;
+    /* Pink */
+    z-index: 999;
+    /* This 999 only competes INSIDE parent's context. 
+       To the outside world, this whole unit is just "level 1". */
+}
+
+/* Neighbor with higher index than Parent 1 */
+.high-parent {
+    background-color: #27ae60;
+    /* Green */
+    top: 80px;
+    left: 100px;
+    z-index: 10;
+}
+
+
+/* --- THE FIX SETUP --- */
+
+.fixed-parent {
+    background-color: #3498db;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    /* Fixed! Now 20 > 10. */
+}
